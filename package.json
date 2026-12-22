@@ -1,0 +1,14 @@
+
+{
+  "name": "student-result-management",
+  "version": "1.0.0",
+  "description": "Student Result Management System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "better-sqlite3": "^12.11.1"
+  }
+}

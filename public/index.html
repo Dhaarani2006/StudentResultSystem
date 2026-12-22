@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduResult | Student Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <h2>🎓 EduResult</h2>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <button class="nav active" data-page="dashboard">▦ Dashboard</button>
+        <button class="nav" data-page="students">♙ Students</button>
+        <button class="nav" data-page="marks">✎ Marks Entry</button>
+        <button class="nav" data-page="results">▤ Results</button>
+        <button class="nav" data-page="merit">🏆 Merit List</button>
+
+        <div class="sidebar-bottom">
+            <p>Student Management Portal</p>
+            <small>Version 1.0</small>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h3 id="pageTitle">Dashboard</h3>
+                <p>Welcome to EduResult</p>
+            </div>
+            <div class="profile">Admin</div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page">
+
+            <h1>Welcome Back!</h1>
+            <p class="subtitle">Here's an overview of your institution's performance.</p>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <span>Total Students</span>
+                    <h2 id="totalStudents">0</h2>
+                    <div class="stat-icon blue">♙</div>
+                </div>
+
+                <div class="stat-card">
+                    <span>Total Teachers</span>
+                    <h2>4</h2>
+                    <div class="stat-icon purple">♧</div>
+                </div>
+
+                <div class="stat-card">
+                    <span>Average Marks</span>
+                    <h2 id="averageMarks">0</h2>
+                    <div class="stat-icon green">↗</div>
+                </div>
+
+                <div class="stat-card">
+                    <span>Pass Percentage</span>
+                    <h2 id="passRate">0%</h2>
+                    <div class="stat-icon orange">✓</div>
+                </div>
+
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="panel">
+                    <h3>Quick Actions</h3>
+
+                    <button class="action purple-btn" onclick="showPage('marks')">
+                        + Enter New Marks
+                    </button>
+
+                    <button class="action blue-btn" onclick="showPage('results')">
+                        View Student Results
+                    </button>
+
+                    <button class="action pink-btn" onclick="showPage('merit')">
+                        Generate Merit List
+                    </button>
+
+                    <button class="action green-btn" onclick="showPage('students')">
+                        Manage Students
+                    </button>
+                </div>
+
+                <div class="panel">
+                    <h3>System Information</h3>
+
+                    <div class="info">
+                        <p>Institution: <b>IFET College of Engineering</b></p>
+                        <p>Academic Year: <b>2025–2029</b></p>
+                        <p>Semester: <b>3</b></p>
+                        <p>Database: <b>SQLite</b></p>
+                        <p>Status: <b class="online">Online</b></p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="panel performance">
+                <h3>Class Performance Overview</h3>
+
+                <div class="bar-row">
+                    <span>Excellent (90–100)</span>
+                    <div class="bar"><div id="barA" class="fill"></div></div>
+                    <b id="countA">0</b>
+                </div>
+
+                <div class="bar-row">
+                    <span>Good (75–89)</span>
+                    <div class="bar"><div id="barB" class="fill"></div></div>
+                    <b id="countB">0</b>
+                </div>
+
+                <div class="bar-row">
+                    <span>Average (50–74)</span>
+                    <div class="bar"><div id="barC" class="fill"></div></div>
+                    <b id="countC">0</b>
+                </div>
+
+                <div class="bar-row">
+                    <span>Below 50 / Fail</span>
+                    <div class="bar"><div id="barD" class="fill"></div></div>
+                    <b id="countD">0</b>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- STUDENTS -->
+        <section id="students" class="page hidden">
+            <h1>Student Management</h1>
+            <p class="subtitle">View and manage registered students.</p>
+
+            <div class="panel">
+                <input id="search" placeholder="Search student or roll number..." oninput="renderStudents()">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Roll Number</th>
+                                <th>Total</th>
+                                <th>Grade</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- MARKS ENTRY -->
+        <section id="marks" class="page hidden">
+            <h1>Marks Entry</h1>
+            <p class="subtitle">Enter student information and subject marks.</p>
+
+            <div class="panel form-panel">
+                <form id="studentForm">
+
+                    <label>Student Name</label>
+                    <input id="name" required placeholder="Enter student name">
+
+                    <label>Roll Number</label>
+                    <input id="rollno" required placeholder="Enter roll number">
+
+                    <label>Subject 1 Marks</label>
+                    <input type="number" id="m1" min="0" max="100" required>
+
+                    <label>Subject 2 Marks</label>
+                    <input type="number" id="m2" min="0" max="100" required>
+
+                    <label>Subject 3 Marks</label>
+                    <input type="number" id="m3" min="0" max="100" required>
+
+                    <button class="submit-btn" type="submit">Save Student Result</button>
+
+                </form>
+            </div>
+        </section>
+
+        <!-- RESULTS -->
+        <section id="results" class="page hidden">
+            <h1>Student Results</h1>
+            <p class="subtitle">View complete student academic performance.</p>
+
+            <div class="panel table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Roll No</th>
+                            <th>Subject 1</th>
+                            <th>Subject 2</th>
+                            <th>Subject 3</th>
+                            <th>Total</th>
+                            <th>Average</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- MERIT LIST -->
+        <section id="merit" class="page hidden">
+            <h1>Merit List 🏆</h1>
+            <p class="subtitle">Top-performing students.</p>
+
+            <div class="panel">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Student</th>
+                            <th>Roll Number</th>
+                            <th>Total</th>
+                            <th>Average</th>
+                        </tr>
+                    </thead>
+                    <tbody id="meritTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

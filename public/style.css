@@ -1,0 +1,383 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", 'Times New Roman', sans-serif;
+    background: #f4f6fc;
+    color: #020726;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 240px;
+    background: #a3e9e6;
+    padding: 28px 18px;
+    box-shadow: 3px 0 15px rgba(0,0,0,.04);
+    position: fixed;
+    height: 100vh;
+}
+
+.sidebar h2 {
+    color: #6054dc;
+    margin: 5px 10px 40px;
+    font-size: 23px;
+}
+
+.menu-title {
+    font-size: 11px;
+    color: #4011fb;
+    font-weight: bold;
+    margin: 20px 10px 12px;
+}
+
+.nav {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 14px;
+    text-align: left;
+    border-radius: 9px;
+    margin-bottom: 9px;
+    color: #1349de;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.nav:hover,
+.nav.active {
+    background: #eeedff;
+    color: #5849db;
+    font-weight: bold;
+}
+
+.sidebar-bottom {
+    position: absolute;
+    bottom: 30px;
+    color: #8b91a2;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* MAIN CONTENT */
+.main {
+    margin-left: 240px;
+    padding: 30px;
+    width: calc(100% - 240px);
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    background: white;
+    padding: 18px 24px;
+    border-radius: 12px;
+}
+
+.topbar h3 {
+    font-size: 17px;
+}
+
+.topbar p,
+.subtitle {
+    color: #8b91a2;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.profile {
+    background: #eeeaff;
+    color: #5849db;
+    padding: 11px 18px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.page h1 {
+    font-size: 26px;
+    margin-bottom: 7px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* STATISTICS CARDS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin: 28px 0;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 13px;
+    padding: 22px;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,.04);
+}
+
+.stat-card span {
+    color: #858b9b;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    font-size: 29px;
+    margin-top: 15px;
+}
+
+.stat-icon {
+    position: absolute;
+    top: 20px;
+    right: 18px;
+    padding: 11px;
+    border-radius: 10px;
+    color: white;
+}
+
+.blue { background: #4389e9; }
+.purple { background: #8232dc; }
+.green { background: #4ae0b3; }
+.orange { background: #db9953; }
+
+/* DASHBOARD PANELS */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.panel {
+    background: white;
+    border-radius: 13px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.04);
+}
+
+.panel h3 {
+    font-size: 16px;
+    margin-bottom: 22px;
+}
+
+.action {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    color: white;
+    margin-bottom: 12px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.action:hover {
+    opacity: .85;
+}
+
+.purple-btn {
+    background: linear-gradient(90deg,#8c6bea,#5946df);
+}
+
+.blue-btn {
+    background: linear-gradient(90deg,#49a4ec,#4169db);
+}
+
+.pink-btn {
+    background: linear-gradient(90deg,#e86ab5,#c23bd0);
+}
+
+.green-btn {
+    background: linear-gradient(90deg,#32c9b0,#159d88);
+}
+
+.info p {
+    color: #858b9b;
+    font-size: 13px;
+    margin: 17px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.info b {
+    color: #30374b;
+}
+
+.online {
+    color: #22aa75 !important;
+}
+
+/* PERFORMANCE BARS */
+.performance {
+    margin-top: 5px;
+}
+
+.bar-row {
+    display: grid;
+    grid-template-columns: 145px 1fr 25px;
+    gap: 12px;
+    align-items: center;
+    margin: 20px 0;
+    font-size: 12px;
+}
+
+.bar {
+    background: #edf0f7;
+    height: 9px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg,#7665ed,#b04ce3);
+    border-radius: 10px;
+}
+
+/* FORMS */
+.form-panel {
+    max-width: 650px;
+}
+
+form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 17px 0 7px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dfe2ec;
+    border-radius: 7px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #6655df;
+    box-shadow: 0 0 0 3px #eeeaff;
+}
+
+.submit-btn {
+    background: #6251dd;
+    color: white;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 7px;
+    margin-top: 22px;
+    cursor: pointer;
+}
+
+/* TABLES */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th, td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 13px;
+}
+
+th {
+    background: #f7f8fc;
+    color: #626a80;
+}
+
+td {
+    color: #444b60;
+}
+
+.delete-btn {
+    background: #ffe8e8;
+    color: #d43e4b;
+    border: none;
+    padding: 7px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.grade {
+    color: #4b42cb;
+    font-weight: bold;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1000px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .sidebar {
+        width: 75px;
+        padding: 15px 5px;
+    }
+
+    .sidebar h2 {
+        font-size: 0;
+        margin: 10px 0 25px;
+    }
+
+    .sidebar h2:first-letter {
+        font-size: 23px;
+    }
+
+    .nav {
+        font-size: 0;
+        text-align: center;
+        padding: 15px 3px;
+    }
+
+    .nav:first-letter {
+        font-size: 19px;
+    }
+
+    .menu-title,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main {
+        margin-left: 75px;
+        width: calc(100% - 75px);
+        padding: 15px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .bar-row {
+        grid-template-columns: 100px 1fr 20px;
+        gap: 7px;
+    }
+}
